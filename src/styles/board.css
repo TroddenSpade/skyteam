@@ -467,6 +467,10 @@
   line-height: 0;
 }
 
+.space--rail .space-rail-die {
+  margin: 3px 0 2px;
+}
+
 .space--rail .space-tag {
   font-size: 8px;
 }
