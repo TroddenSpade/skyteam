@@ -112,7 +112,17 @@ function SpaceSlot({ target, state, legal, legalTone, onSpaceClick, variant }: S
         (() => {
           const railText = (
             <div className="space-rail-text">
-              <span className="space-tag">{slotLabel(target)}</span>
+              <span className="space-tag">
+                {target === 'radio-pilot' ? (
+                  <>
+                    PILOT
+                    <br />
+                    RADIO
+                  </>
+                ) : (
+                  slotLabel(target)
+                )}
+              </span>
               {variant === 'brake' ? (
                 <span className="space-req">{rangeText}</span>
               ) : variant === 'radio' ? (
