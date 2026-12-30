@@ -1,0 +1,17 @@
+name = "skyteam-site"
+compatibility_date = "2026-12-30"
+workers_dev = false
+
+# Static PWA build served by Workers Static Assets from Cloudflare's edge.
+# GitHub Pages could not reliably deliver the JS bundle to some networks
+# (partial transfers / TLS stalls), whereas Cloudflare is already our DNS
+# provider and hosts the API Worker.
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+
+# Custom domain for the PWA. Cloudflare creates the DNS record and certificate
+# for skyteam.parsasam.ir (covered by the zone's Universal SSL wildcard).
+[[routes]]
+pattern = "skyteam.parsasam.ir"
+custom_domain = true

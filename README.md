@@ -67,7 +67,8 @@ Useful scripts:
 | `npm test` | Run the Vitest suite |
 | `npm run typecheck` | TypeScript checks for both app and Worker |
 | `npm run worker:dev` | Local Wrangler dev server for the online API |
-| `npm run worker:deploy` | Deploy the Worker to Cloudflare |
+| `npm run worker:deploy` | Deploy the online API Worker to Cloudflare |
+| `npm run site:deploy` | Build and deploy the PWA Worker to Cloudflare |
 | `npm run icons` | Regenerate PWA icons from `scripts/generate-icons.mjs` |
 
 To smoke-test the online backend end to end:
@@ -90,16 +91,17 @@ node scripts/worker-smoke.mjs https://skyteam-api.parsasam.ir
 
 ## Deployment
 
-### 1. GitHub Pages (PWA)
+### 1. Cloudflare Static Assets (PWA)
 
-1. Push this repository to GitHub (`TroddenSpade/skyteam`).
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. The workflow `.github/workflows/deploy-pages.yml` runs tests, builds the PWA, and publishes `dist/` on every push to `main`.
-4. DNS for the custom domain `skyteam.parsasam.ir` (a subdomain of `parsasam.ir`):
-   - Add a `CNAME` record: **name** `skyteam`, **target** `troddenspade.github.io`.
-   - `public/CNAME` already contains `skyteam.parsasam.ir`, and the build copies it to `dist/CNAME`.
-   - In **Settings → Pages → Custom domain**, enter `skyteam.parsasam.ir`, save, wait for the DNS check, then enable **Enforce HTTPS**.
-   - If you host from another repo or account, update `public/CNAME`, `SITE_ORIGIN` in `src/lib/config.ts`, and the allowlist in `worker/env.ts`.
+The PWA is served by the `skyteam-site` Worker using Workers Static Assets (`wrangler.site.toml`) on the custom domain `skyteam.parsasam.ir`.
+
+1. Manual deploy: `npx wrangler login && npm run site:deploy` (runs the build, then `wrangler deploy -c wrangler.site.toml`).
+2. Add repository secrets in **Settings → Secrets and variables → Actions** to enable automatic deploys:
+   - `CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit, Workers Routes: Edit for the custom domain)
+   - `CLOUDFLARE_ACCOUNT_ID`
+3. `.github/workflows/deploy-site.yml` runs tests, builds the PWA, and deploys when those secrets exist (otherwise it skips with a notice).
+4. The custom domain `skyteam.parsasam.ir` must not have an existing DNS record when first attaching it to the Worker. If you previously pointed it at GitHub Pages, delete the `skyteam` CNAME/A records in **Cloudflare → parsasam.ir → DNS**, then rerun the deploy; Cloudflare creates the Worker DNS record and certificate automatically.
+5. GitHub Pages remains as a fallback via `.github/workflows/deploy-pages.yml` (`public/CNAME` contains `skyteam.parsasam.ir`). If you use it as the primary host instead, restore the GitHub Pages `CNAME` record and remove the `[[routes]]` block from `wrangler.site.toml`.
 
 ### 2. Cloudflare Worker (online rooms)
 

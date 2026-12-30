@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "worker:dev": "wrangler dev --port 8787",
     "worker:deploy": "wrangler deploy",
+    "site:deploy": "npm run build && wrangler deploy -c wrangler.site.toml",
     "icons": "node scripts/generate-icons.mjs",
     "check": "npm run typecheck && npm run test && npm run build"
   },
