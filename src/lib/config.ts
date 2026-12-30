@@ -16,6 +16,7 @@ export function getApiBase(): string {
   const configured = window.SKYTEAM_CONFIG?.apiBase?.trim();
   if (configured) return configured.replace(/\/+$/, '');
   const cleanHost = host.replace(/^www\./, '');
+  if (cleanHost === 'skyteam.parsasam.ir') return 'https://skyteam-api.parsasam.ir';
   return `${window.location.protocol}//api.${cleanHost}`;
 }
 

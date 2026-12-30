@@ -6,5 +6,5 @@
  * Local development automatically uses http://localhost:8787 instead.
  */
 window.SKYTEAM_CONFIG = {
-  apiBase: "https://api.skyteam.parsasam.ir",
+  apiBase: "https://skyteam-api.parsasam.ir",
 };

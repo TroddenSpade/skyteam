@@ -13,12 +13,15 @@ class_name = "GameRoom"
 tag = "v1"
 new_sqlite_classes = ["GameRoom"]
 
-# Custom domain for the API. DNS for api.skyteam.parsasam.ir is created by
+# Custom domain for the API. DNS for skyteam-api.parsasam.ir is created by
 # Cloudflare automatically when the parsasam.ir zone is active in the account.
+# This is a first-level subdomain so it is covered by the zone's Universal SSL
+# certificate (*.parsasam.ir). A nested name such as api.skyteam.parsasam.ir
+# needs Total TLS / Advanced Certificate Manager or TLS fails at the edge.
 # If the Worker is deployed from another account/zone, change the hostname here
 # and update `apiBase` in public/config.js.
 [[routes]]
-pattern = "api.skyteam.parsasam.ir"
+pattern = "skyteam-api.parsasam.ir"
 custom_domain = true
 
 [vars]

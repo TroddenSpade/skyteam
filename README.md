@@ -6,7 +6,7 @@ A fan-made, installable PWA adaptation of the two-player board game **Sky Team**
 - **Pass & play** — share one device behind a privacy curtain that hides the cockpit between rolls and turns. Works offline once installed.
 - **Always landscape** — the interface is a fixed 1280×640 cockpit scaled to fit any screen; on portrait phones the whole app rotates 90° so the Pilot dock stays on the far left and the Co-pilot dock on the far right.
 
-Live site: [skyteam.parsasam.ir](https://skyteam.parsasam.ir) · API: `https://api.skyteam.parsasam.ir`
+Live site: [skyteam.parsasam.ir](https://skyteam.parsasam.ir) · API: `https://skyteam-api.parsasam.ir`
 
 > Fan-made adaptation for personal play. Not affiliated with Scorpion Masqué. Sky Team was designed by Luc Rémond and published by Scorpion Masqué. Rules follow the official manual.
 
@@ -76,7 +76,7 @@ To smoke-test the online backend end to end:
 npm run worker:dev                    # terminal 1
 node scripts/worker-smoke.mjs         # terminal 2, defaults to http://127.0.0.1:8787
 # or against production:
-node scripts/worker-smoke.mjs https://api.skyteam.parsasam.ir
+node scripts/worker-smoke.mjs https://skyteam-api.parsasam.ir
 ```
 
 ## Online architecture
@@ -110,7 +110,7 @@ node scripts/worker-smoke.mjs https://api.skyteam.parsasam.ir
 3. `.github/workflows/deploy-worker.yml` typechecks the Worker and runs `wrangler deploy` when those secrets exist (otherwise it skips with a notice).
 4. Manual alternative: `npx wrangler login && npm run worker:deploy`.
 
-`wrangler.toml` declares a SQLite-backed Durable Object (`GameRoom`, migration `v1`), which works on the Workers Free plan, and a custom-domain route for `api.skyteam.parsasam.ir`. When the `parsasam.ir` zone is active in the Cloudflare account, Wrangler creates the DNS record and certificate for that hostname automatically. If your zone is elsewhere, remove the `[[routes]]` block and attach the domain manually (or use the `workers.dev` URL and update `apiBase`).
+`wrangler.toml` declares a SQLite-backed Durable Object (`GameRoom`, migration `v1`), which works on the Workers Free plan, and a custom-domain route for `skyteam-api.parsasam.ir`. This is a first-level subdomain, so it is covered by the `parsasam.ir` zone's Universal SSL certificate (`*.parsasam.ir`); a nested hostname like `api.skyteam.parsasam.ir` would require Total TLS / Advanced Certificate Manager. When the `parsasam.ir` zone is active in the Cloudflare account, Wrangler creates the DNS record for that hostname automatically. If your zone is elsewhere, remove the `[[routes]]` block and attach the domain manually (or use the `workers.dev` URL and update `apiBase`).
 
 ### 3. Runtime config
 
@@ -118,7 +118,7 @@ node scripts/worker-smoke.mjs https://api.skyteam.parsasam.ir
 
 ```js
 window.SKYTEAM_CONFIG = {
-  apiBase: "https://api.skyteam.parsasam.ir",
+  apiBase: "https://skyteam-api.parsasam.ir",
 };
 ```
 
