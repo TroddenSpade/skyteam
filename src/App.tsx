@@ -7,6 +7,8 @@ import { PwaPrompts } from './components/PwaPrompts';
 import { loadSession, normalizeCode, useOnlineGame } from './hooks/useOnlineGame';
 import { useLocalGame } from './hooks/useLocalGame';
 import { useInstallPrompt } from './hooks/useInstallPrompt';
+import { usePortrait } from './hooks/usePortrait';
+import { useGameFullscreen } from './hooks/useGameFullscreen';
 import type { SessionRecord } from './shared/protocol';
 import { isSeat, otherSeat } from './shared/spaces';
 import type { GameAction } from './shared/types';
@@ -72,7 +74,20 @@ export default function App() {
   const online = useOnlineGame();
   const local = useLocalGame();
   const install = useInstallPrompt();
+  const portrait = usePortrait();
   const { resume: resumeSession, joinRoom: joinRoomByCode } = online;
+
+  const onlineGameView =
+    screen === 'online' &&
+    (online.status === 'connected' || online.status === 'reconnecting') &&
+    Boolean(online.room?.game && online.room && online.seat && online.code);
+  const inGame = screen === 'local' || onlineGameView;
+
+  // Only the cockpit rotates in portrait. Menus and lobbies stay upright.
+  useLayoutEffect(() => {
+    document.getElementById('root')?.classList.toggle('is-game', inGame);
+  }, [inGame]);
+  useGameFullscreen(inGame);
 
   // Deep link (?room=CODE): resume this device's saved seat, or join as the open seat.
   useEffect(() => {
@@ -239,13 +254,15 @@ export default function App() {
     );
   }
 
-  return (
-    <Stage>
-      <div className="app-frame">
-        {content}
-        {rulesOpen ? <RulesModal onClose={() => setRulesOpen(false)} /> : null}
-        <PwaPrompts />
-      </div>
-    </Stage>
+  const frame = (
+    <div className={`app-frame${portrait && !inGame ? ' app-frame--page' : ''}`}>
+      {content}
+      {rulesOpen ? <RulesModal onClose={() => setRulesOpen(false)} /> : null}
+      <PwaPrompts />
+    </div>
   );
+
+  // Landscape keeps the scaled 1280×640 stage; portrait menus become an upright
+  // scrolling column, while an active flight still uses the rotated stage.
+  return portrait && !inGame ? frame : <Stage>{frame}</Stage>;
 }

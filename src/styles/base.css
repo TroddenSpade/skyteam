@@ -60,9 +60,10 @@ button {
   background: #030b13;
 }
 
-/* Portrait phones: rotate the whole app so it always runs landscape. */
+/* Portrait phones: only the active cockpit rotates so it stays landscape.
+   Home, setup and lobby pages remain upright and lay out as a column. */
 @media (orientation: portrait) {
-  #root {
+  #root.is-game {
     inset: auto;
     top: 0;
     left: 100vw;
@@ -169,6 +170,24 @@ button {
 .app-frame > * {
   position: relative;
   z-index: 1;
+}
+
+/* Upright, scrollable page shell for portrait home / setup / lobby. */
+.app-frame--page {
+  border-radius: 0;
+  box-shadow: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.app-frame--page > .modal-backdrop {
+  position: fixed;
+}
+
+.app-frame--page > .pwa-toasts {
+  position: fixed;
 }
 
 .blank-screen {

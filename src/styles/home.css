@@ -709,3 +709,179 @@
 .home-footer a:hover {
   text-decoration: underline;
 }
+
+/* --------------------------------------------------------------------------
+   Portrait phones / narrow viewports — upright single-column home
+   -------------------------------------------------------------------------- */
+
+@media (orientation: portrait) {
+  .app-frame--page .home-screen {
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+    padding: 18px 16px 26px;
+    gap: 18px;
+  }
+
+  .home-topline {
+    height: auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .home-topline-right {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .home-badge {
+    height: 26px;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .home-link {
+    height: 26px;
+    padding: 0 9px;
+    font-size: 10.5px;
+  }
+
+  .home-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .home-copy {
+    padding-bottom: 0;
+  }
+
+  .home-copy h1 {
+    margin-top: 10px;
+    font-size: clamp(36px, 11.5vw, 50px);
+  }
+
+  .home-lead {
+    margin-top: 10px;
+    max-width: none;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .home-ctas {
+    margin-top: 16px;
+    max-width: none;
+  }
+
+  .btn--hero {
+    height: 58px;
+  }
+
+  .home-resume {
+    max-width: none;
+  }
+
+  .home-secondary {
+    margin-top: 12px;
+  }
+
+  .home-visual {
+    height: auto;
+    padding: 0;
+  }
+
+  .hero-glow {
+    width: 300px;
+    height: 300px;
+  }
+
+  .hero-ticket {
+    max-width: none;
+    transform: none;
+    padding: 14px 13px 12px;
+    border-radius: 18px;
+  }
+
+  .hero-route {
+    gap: 8px;
+    padding: 10px 0 11px;
+  }
+
+  .hero-point {
+    min-width: 82px;
+  }
+
+  .hero-point strong {
+    font-size: 21px;
+  }
+
+  .hero-point span {
+    font-size: 9px;
+    white-space: normal;
+  }
+
+  .hero-instruments {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .hero-adi-frame {
+    width: 100%;
+  }
+
+  .hero-adi-frame .adi {
+    width: 118px;
+    height: 118px;
+  }
+
+  .hero-example {
+    gap: 5px;
+  }
+
+  .hero-axis {
+    gap: 8px;
+  }
+
+  .hero-axis + .hero-axis {
+    padding-top: 5px;
+  }
+
+  .hero-ticket-foot {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  .home-features {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .home-feature {
+    padding: 10px 11px;
+  }
+
+  .home-feature strong {
+    font-size: 12px;
+  }
+
+  .home-feature p {
+    font-size: 10.5px;
+  }
+
+  .home-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    font-size: 9.5px;
+  }
+
+  .home-footer span {
+    line-height: 1.4;
+  }
+}

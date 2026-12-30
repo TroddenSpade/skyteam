@@ -128,8 +128,9 @@ If `apiBase` is empty, the app falls back to `https://api.<site-hostname>`.
 
 - `registerType: 'prompt'` — when a new service worker is waiting, an in-app "A new version is ready → Reload" notice appears; accept it to activate the update.
 - The first successful load pre-caches the app shell and shows "Ready to fly offline". Pass & play then works with no connection; online play obviously requires the Worker.
-- Manifest orientation is `landscape`; the app also rotates itself in portrait browser viewports for browsers that ignore the lock.
-- Because the design canvas is 1280×640, the whole cockpit scales uniformly: desktop fills the viewport, phone landscape fills the height, and phone portrait is shown rotated 90°.
+- Home, online setup and lobby pages stay upright and stack into a single column on portrait screens.
+- Entering a flight on a phone attempts fullscreen (and landscape lock while fullscreen) to hide the browser top bar. If fullscreen is unavailable, the cockpit alone rotates 90° in portrait via CSS while the screen orientation stays unchanged, so the device's top bar stays at the top instead of moving to the side.
+- Because the cockpit design canvas is 1280×640, it scales uniformly: desktop fills the viewport, phone landscape fills the height, and phone portrait is shown rotated 90°.
 
 ## Credits
 
