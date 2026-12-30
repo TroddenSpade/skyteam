@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-ssr
+.vite
+.wrangler
+.dev.vars
+*.local
+.DS_Store
+coverage
+test-results
+playwright-report
+
+.playwright-mcp

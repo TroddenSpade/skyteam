@@ -1,0 +1,727 @@
+/* ==========================================================================
+   Sky Team — game shell, top bar, pilot docks
+   ========================================================================== */
+
+.game-screen {
+  width: 100%;
+  height: 100%;
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.game-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Top bar
+   -------------------------------------------------------------------------- */
+
+.topbar {
+  height: 48px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 6px 0 8px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.mode-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #bdd7ec;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(120, 170, 210, 0.18);
+  padding: 4px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.mode-chip strong {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: #fff;
+  margin-left: 2px;
+}
+
+.mode-chip--online {
+  border-color: rgba(74, 180, 255, 0.28);
+}
+
+.mode-chip--hotseat {
+  border-color: rgba(255, 166, 74, 0.28);
+  color: #ffd8b3;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--good);
+  box-shadow: 0 0 8px var(--good);
+  flex: none;
+}
+
+.topbar-flight {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.flight-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 11px;
+  background: rgba(7, 24, 40, 0.72);
+  border: 1px solid rgba(120, 170, 210, 0.16);
+  white-space: nowrap;
+}
+
+.flight-chip small {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.flight-chip strong {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: #f3faff;
+  letter-spacing: -0.01em;
+}
+
+.flight-chip strong span {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.flight-chip--alt strong {
+  color: #bfe6ff;
+}
+
+.flight-chip--pos strong {
+  color: #ffd9b0;
+}
+
+.alt-ladder {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.alt-ladder i {
+  width: 4px;
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(140, 180, 215, 0.2);
+}
+
+.alt-ladder i.is-past {
+  background: rgba(74, 180, 255, 0.45);
+}
+
+.alt-ladder i.is-current {
+  height: 14px;
+  background: var(--pilot);
+  box-shadow: 0 0 8px rgba(74, 180, 255, 0.8);
+}
+
+.pos-dots {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.pos-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(140, 180, 215, 0.22);
+}
+
+.pos-dots i.is-on {
+  background: var(--copilot);
+  box-shadow: 0 0 6px rgba(255, 166, 74, 0.7);
+}
+
+.flight-phase {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 11px;
+  background: rgba(7, 24, 40, 0.72);
+  border: 1px solid rgba(120, 170, 210, 0.16);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #c6dbec;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.flight-phase i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7d99b3;
+  flex: none;
+}
+
+.flight-phase span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.flight-phase--pilot {
+  border-color: rgba(74, 180, 255, 0.38);
+  background: rgba(18, 69, 112, 0.6);
+  color: #d8f0ff;
+}
+
+.flight-phase--pilot i {
+  background: var(--pilot);
+  box-shadow: 0 0 8px var(--pilot);
+}
+
+.flight-phase--copilot {
+  border-color: rgba(255, 166, 74, 0.38);
+  background: rgba(96, 56, 18, 0.55);
+  color: #ffe7cf;
+}
+
+.flight-phase--copilot i {
+  background: var(--copilot);
+  box-shadow: 0 0 8px var(--copilot);
+}
+
+.flight-phase--good {
+  border-color: rgba(95, 224, 164, 0.4);
+  color: #c9f5e2;
+}
+
+.flight-phase--good i {
+  background: var(--good);
+  box-shadow: 0 0 8px var(--good);
+}
+
+.flight-phase--bad {
+  border-color: rgba(255, 100, 112, 0.42);
+  color: #ffc9cd;
+}
+
+.flight-phase--bad i {
+  background: var(--bad);
+  box-shadow: 0 0 8px var(--bad);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+
+.top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(130, 170, 205, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cfe1f1;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+  white-space: nowrap;
+}
+
+.top-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(130, 170, 205, 0.35);
+}
+
+.top-btn--icon {
+  width: 34px;
+  padding: 0;
+  justify-content: center;
+}
+
+.top-btn--leave {
+  color: #ffc4c8;
+  border-color: rgba(255, 100, 112, 0.24);
+}
+
+.top-btn--leave:hover {
+  background: rgba(255, 100, 112, 0.14);
+  border-color: rgba(255, 100, 112, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   Pilot docks (left & right edge consoles)
+   -------------------------------------------------------------------------- */
+
+.dock {
+  width: 226px;
+  flex: none;
+  height: 100%;
+  border-radius: 18px;
+  padding: 11px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  background: linear-gradient(180deg, rgba(14, 35, 54, 0.94), rgba(6, 20, 34, 0.97));
+  border: 1px solid rgba(124, 170, 210, 0.18);
+  box-shadow: 0 12px 30px rgba(0, 5, 14, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.dock--pilot {
+  --dock: var(--pilot);
+  --dock-rgb: var(--pilot-rgb);
+  --dock-deep: var(--pilot-deep);
+}
+
+.dock--copilot {
+  --dock: var(--copilot);
+  --dock-rgb: var(--copilot-rgb);
+  --dock-deep: var(--copilot-deep);
+}
+
+.dock::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, transparent, var(--dock), transparent);
+  opacity: 0.85;
+}
+
+.dock.is-self {
+  border-color: rgba(var(--dock-rgb), 0.32);
+}
+
+.dock-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.dock-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(var(--dock-rgb), 0.14);
+  color: var(--dock);
+  border: 1px solid rgba(var(--dock-rgb), 0.3);
+  flex: none;
+}
+
+.dock-id {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.dock-role {
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 12.5px;
+  color: var(--dock);
+  line-height: 1.1;
+}
+
+.dock-who {
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dock-badge {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: rgba(130, 160, 190, 0.12);
+  color: var(--muted);
+  border: 1px solid rgba(130, 160, 190, 0.16);
+  white-space: nowrap;
+  flex: none;
+}
+
+.dock-badge--active {
+  background: rgba(var(--dock-rgb), 0.22);
+  color: #fff;
+  border-color: rgba(var(--dock-rgb), 0.65);
+  box-shadow: 0 0 12px rgba(var(--dock-rgb), 0.32);
+}
+
+.dock-badge--ready {
+  color: var(--good);
+  background: rgba(95, 224, 164, 0.12);
+  border-color: rgba(95, 224, 164, 0.3);
+}
+
+.dock-systems {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  color: rgba(168, 198, 224, 0.66);
+  letter-spacing: 0.01em;
+  text-align: center;
+  margin-top: -3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: none;
+}
+
+.dice-tray {
+  position: relative;
+  padding: 10px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(5, 17, 30, 0.88), rgba(8, 25, 42, 0.62));
+  border: 1px solid rgba(120, 170, 210, 0.16);
+  box-shadow: inset 0 2px 12px rgba(0, 5, 15, 0.55);
+  flex: none;
+}
+
+.dice-tray--active {
+  border-color: rgba(var(--dock-rgb), 0.4);
+}
+
+.dice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 10px;
+  justify-content: center;
+}
+
+.dice-slot {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  width: 74px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  cursor: default;
+  color: inherit;
+}
+
+.dice-slot .die--lg {
+  --die-size: 66px;
+}
+
+.dice-slot.is-selectable {
+  cursor: pointer;
+}
+
+.dice-slot.is-selectable .die {
+  animation: dieBreathe 1.8s ease-in-out infinite;
+}
+
+.dice-slot.is-selectable:hover .die {
+  transform: translateY(-3px) scale(1.04);
+}
+
+.dice-slot.is-selected .die {
+  transform: translateY(-2px) scale(1.06);
+  animation: none;
+  filter: brightness(1.08);
+}
+
+.dice-slot.is-selected::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 22px;
+  border: 2px solid rgb(var(--dock-rgb));
+  box-shadow: 0 0 18px rgba(var(--dock-rgb), 0.55);
+  pointer-events: none;
+}
+
+.dice-slot-flag {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: rgb(var(--dock-rgb));
+  color: #04121f;
+  padding: 1px 5px;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.dice-slot.is-placed .die--empty,
+.dice-slot:disabled:not(.is-selectable) .die--empty {
+  opacity: 0.5;
+}
+
+.dice-tray-pulse {
+  position: absolute;
+  inset: -1px;
+  border-radius: 16px;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(var(--dock-rgb), 0.5), 0 0 22px rgba(var(--dock-rgb), 0.18);
+}
+
+@keyframes dieBreathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+.dock-actions {
+  min-height: 38px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+}
+
+.dock-waiting-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.dock-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: none;
+  padding: 0 2px;
+}
+
+.dock-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9.5px;
+  color: rgba(150, 178, 203, 0.7);
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+.dock-chip.is-on {
+  color: #c3d9eb;
+}
+
+.chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #47617a;
+  flex: none;
+}
+
+.dock-chip.is-on .chip-dot--dice {
+  background: var(--dock);
+  box-shadow: 0 0 6px rgba(var(--dock-rgb), 0.7);
+}
+
+.dock-chip.is-on .chip-dot--reroll {
+  background: var(--shared);
+  box-shadow: 0 0 6px rgba(var(--shared-rgb), 0.7);
+}
+
+.dock-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #b6cbde;
+  background: rgba(4, 15, 27, 0.55);
+  border: 1px solid rgba(120, 170, 210, 0.1);
+  border-radius: 10px;
+  padding: 8px 9px;
+  flex: none;
+}
+
+.dock-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+  flex: none;
+  padding-top: 2px;
+}
+
+.dock-conn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.dock-conn i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.dock-conn.is-online {
+  color: var(--good);
+}
+
+.dock-conn.is-offline {
+  color: var(--warn);
+}
+
+.dock-conn--hotseat i {
+  background: var(--shared);
+}
+
+.dock-seat-mark {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: rgba(140, 170, 200, 0.5);
+  border: 1px solid rgba(140, 170, 200, 0.2);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Floating banners inside the game screen
+   -------------------------------------------------------------------------- */
+
+.conn-banner {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px 7px 14px;
+  border-radius: 12px;
+  background: rgba(48, 32, 8, 0.96);
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  color: #ffe5b3;
+  font-size: 11.5px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+.selection-tip {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px 5px 14px;
+  border-radius: 999px;
+  background: rgba(8, 27, 44, 0.96);
+  border: 1px solid rgba(74, 180, 255, 0.45);
+  font-size: 11px;
+  color: #cfe6f8;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+
+.selection-tip strong {
+  color: #fff;
+}
+
+.selection-tip button {
+  border: 0;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cfe4f5;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-family: var(--font);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.selection-tip button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.result-reopen {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 41;
+  border: 1px solid rgba(74, 180, 255, 0.45);
+  background: rgba(9, 30, 49, 0.96);
+  color: #d5edff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.result-reopen:hover {
+  background: rgba(20, 60, 96, 0.96);
+}

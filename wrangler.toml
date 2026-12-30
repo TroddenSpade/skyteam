@@ -1,0 +1,26 @@
+name = "skyteam-online"
+main = "worker/index.ts"
+compatibility_date = "2026-12-30"
+workers_dev = true
+
+# Online rooms run in Durable Objects so both pilots share one authoritative,
+# private-dice game state. SQLite-backed DOs work on the Workers Free plan.
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "GameRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GameRoom"]
+
+# Custom domain for the API. DNS for api.skyteam.parsasam.ir is created by
+# Cloudflare automatically when the parsasam.ir zone is active in the account.
+# If the Worker is deployed from another account/zone, change the hostname here
+# and update `apiBase` in public/config.js.
+[[routes]]
+pattern = "api.skyteam.parsasam.ir"
+custom_domain = true
+
+[vars]
+# Comma-separated extra browser origins permitted to use the API (optional).
+ALLOWED_ORIGINS = ""
