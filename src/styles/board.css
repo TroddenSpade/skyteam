@@ -1123,8 +1123,8 @@
   flex-direction: column;
   justify-content: center;
   gap: 3px;
-  padding: 0 2px 0 8px;
-  border-left: 1px solid rgba(120, 170, 210, 0.14);
+  padding: 0 10px 0 2px;
+  border-right: 1px solid rgba(120, 170, 210, 0.14);
 }
 
 .coffee-cups {
