@@ -109,33 +109,44 @@ function SpaceSlot({ target, state, legal, legalTone, onSpaceClick, variant }: S
           {isLegal ? <span className="space-legal-dot" aria-hidden="true" /> : null}
         </>
       ) : (
-        <>
-          <div className="space-rail-text">
-            <span className="space-tag">{slotLabel(target)}</span>
-            {variant === 'brake' ? (
-              <span className="space-req">{rangeText}</span>
-            ) : variant === 'radio' ? (
-              <span className="space-req">clear plane</span>
-            ) : (
-              <span className="space-req">
-                {def.kind === 'gear'
-                  ? `needs ${values?.[0]}–${values?.[1]}`
-                  : def.kind === 'flap'
-                    ? `${values?.[0]}–${values?.[1]} · down`
-                    : `${values?.join(' / ')}`}
-              </span>
-            )}
-          </div>
-          <div className="space-rail-die">
-            <Dice
-              value={die?.value ?? null}
-              tone={def.owner === 'shared' ? 'pilot' : def.owner}
-              size={diceSize}
-              empty={!die}
-            />
-          </div>
-          {isLegal ? <span className="space-legal-dot" aria-hidden="true" /> : null}
-        </>
+        (() => {
+          const railText = (
+            <div className="space-rail-text">
+              <span className="space-tag">{slotLabel(target)}</span>
+              {variant === 'brake' ? (
+                <span className="space-req">{rangeText}</span>
+              ) : variant === 'radio' ? (
+                <span className="space-req">clear plane</span>
+              ) : (
+                <span className="space-req">
+                  {def.kind === 'gear'
+                    ? `needs ${values?.[0]}–${values?.[1]}`
+                    : def.kind === 'flap'
+                      ? `${values?.[0]}–${values?.[1]} · down`
+                      : `${values?.join(' / ')}`}
+                </span>
+              )}
+            </div>
+          );
+          const railDie = (
+            <div className="space-rail-die">
+              <Dice
+                value={die?.value ?? null}
+                tone={def.owner === 'shared' ? 'pilot' : def.owner}
+                size={diceSize}
+                empty={!die}
+              />
+            </div>
+          );
+          const vertical = variant === 'rail';
+          return (
+            <>
+              {vertical ? railDie : railText}
+              {vertical ? railText : railDie}
+              {isLegal ? <span className="space-legal-dot" aria-hidden="true" /> : null}
+            </>
+          );
+        })()
       )}
     </button>
   );
@@ -244,7 +255,6 @@ export function Board({ state, legal, legalTone, onSpaceClick }: BoardProps) {
               <span>FOCUS</span>
               <em>any die · brews coffee</em>
             </div>
-            <div className="focus-slots">{FOCUS_TARGETS.map((target) => slot(target, 'focus'))}</div>
             <div className="coffee-counter" aria-label={`${state.coffee} coffee tokens available`}>
               <div className="coffee-cups" aria-hidden="true">
                 {[0, 1, 2].map((index) => (
@@ -255,6 +265,7 @@ export function Board({ state, legal, legalTone, onSpaceClick }: BoardProps) {
                 <strong>{state.coffee}</strong> / 3 coffee
               </span>
             </div>
+            <div className="focus-slots">{FOCUS_TARGETS.map((target) => slot(target, 'focus'))}</div>
           </div>
         </div>
 

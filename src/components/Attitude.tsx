@@ -96,11 +96,16 @@ export function Attitude({ axis }: AttitudeProps) {
           <circle cx="110" cy="110" r="82" fill="none" stroke="rgba(9, 26, 40, 0.9)" strokeWidth="5" />
           <circle cx="110" cy="110" r="84" fill="none" stroke="rgba(190, 232, 255, 0.44)" strokeWidth="1.5" />
 
-          {/* Fixed aircraft reference symbol */}
-          <g filter="url(#adi-shadow)">
-            <path d="M110 72 L114.5 101 L138 111 L138 117 L114.5 112 L113.5 130 L123 136 L123 140 L110 137 L97 140 L97 136 L106.5 130 L105.5 112 L82 117 L82 111 L105.5 101 Z" fill="#ffffff" />
-            <circle cx="110" cy="113" r="5" fill="#ffffff" />
-            <circle cx="110" cy="113" r="2.2" fill="#0c2b43" />
+          {/* Fixed aircraft reference symbol: front view, wings parallel to the horizon bar */}
+          <g filter="url(#adi-shadow)" fill="#ffffff">
+            {/* vertical fin + tailplane */}
+            <path d="M110 72 L112.5 93 L107.5 93 Z" />
+            <path d="M110 89 L129 93 L129 97 L112 96 L108 96 L91 97 L91 93 Z" />
+            {/* main wings */}
+            <path d="M110 104 L131 108 L176 111 Q183 112 183 114.5 Q183 117 176 118 L131 120 L117 123 L103 123 L89 120 L44 118 Q37 117 37 114.5 Q37 112 44 111 L89 108 Z" />
+            {/* nose / fuselage seen head-on */}
+            <ellipse cx="110" cy="113" rx="13.5" ry="14.5" />
+            <path d="M103 98 Q110 94 117 98 L114 103 L106 103 Z" />
           </g>
         </svg>
         <span className="adi-bank adi-bank--left" aria-hidden="true" />
